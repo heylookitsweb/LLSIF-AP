@@ -12,7 +12,7 @@ class LiveCount(Range):
 
     range_start = 5
     range_end = 248
-    default = 20
+    default = 30
 
 class LiveStartCount(Range):
     """
@@ -35,7 +35,7 @@ class LiveExtraCount(Range):
 
     range_start = 0
     range_end = 50
-    default = 10
+    default = 5
 
 class IncludedGroups(OptionSet):
     """
@@ -83,13 +83,20 @@ class LiveRank(Choice):
     option_s_rank = 4
     default = option_any_rank
 
-class FullComboChecks(Toggle):
+class FullComboChecks(Choice):
     """
-    Add an additional check to each Live Show for achieving a Full Combo.
-    Not required for completion.
+    Adds an additional check to each Live Show for achieving a Full Combo.
+    None: Checks aren't added
+    Optional: Checks are not required to release your game
+    Required: You much get all Full Combo checks to release your game
     """
 
     display_name = "Full Combo Checks"
+
+    option_none = "None"
+    option_optional = "Optional"
+    option_required = "Required"
+    default = option_none
 
 class MainStoryChecks(Toggle):
     """
@@ -105,6 +112,17 @@ class ShopChecks(Range):
     """
 
     display_name = "Sticker Shop Checks"
+
+    range_start = 0
+    range_end = 50
+    default = 25
+
+class FillerSupportPercentage(Range):
+    """
+    Percent chance that a filler item will send you a Support Unit (N Girls).
+    """
+
+    display_name = "Support Unit Filler Percent"
 
     range_start = 0
     range_end = 50
@@ -129,17 +147,6 @@ class IncludedDifficulty(OptionSet):
 
     valid_keys = ["Easy","Normal","Hard","Expert"]
     valid_keys_casefold = False
-
-class FillerSupportPercentage(Range):
-    """
-    Percent chance that a filler item will send you a Support Unit (N Girls).
-    """
-
-    display_name = "Support Unit Filler Percent"
-
-    range_start = 0
-    range_end = 50
-    default = 25
 
 class SendDeathlinks(Toggle):
     """
@@ -177,9 +184,9 @@ class LLSIFOptions(PerGameCommonOptions):
     fc_checks: FullComboChecks
     story_checks: MainStoryChecks
     shop_checks: ShopChecks
+    filler_support_percentage: FillerSupportPercentage
     individual_difficulty: IndividualDifficulty
     included_difficulty: IncludedDifficulty
-    filler_support_percentage: FillerSupportPercentage
     send_deathlinks: SendDeathlinks
     fc_deathlinks: FullComboDeathlinks
     unitsanity: Unitsanity
