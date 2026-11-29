@@ -61,13 +61,20 @@ class SIFClient(Client):
 
         for game in packet.games:
             gamelist.append(game)
-
-        await mainclient.send(
-            packets.ConnectUpdate(
-                items_handling=ItemHandlingFlag.OWN_WORLD | ItemHandlingFlag.OTHER_WORLDS | ItemHandlingFlag.STARTING_INVENTORY,
-                tags=["AP","DeathLink","NoText"]
+        if options["send_deathlinks"] == 1:
+            await mainclient.send(
+                packets.ConnectUpdate(
+                    items_handling=ItemHandlingFlag.OWN_WORLD | ItemHandlingFlag.OTHER_WORLDS | ItemHandlingFlag.STARTING_INVENTORY,
+                    tags=["AP","DeathLink","NoText"]
+                )
             )
-        )
+        else:
+            await mainclient.send(
+                packets.ConnectUpdate(
+                    items_handling=ItemHandlingFlag.OWN_WORLD | ItemHandlingFlag.OTHER_WORLDS | ItemHandlingFlag.STARTING_INVENTORY,
+                    tags=["AP","NoText"]
+                )
+            )
         await mainclient.send(
             packets.GetDataPackage(
                 games=gamelist
