@@ -93,9 +93,9 @@ class FullComboChecks(Choice):
 
     display_name = "Full Combo Checks"
 
-    option_none = "None"
-    option_optional = "Optional"
-    option_required = "Required"
+    option_none = 0
+    option_optional = 1
+    option_required = 2
     default = option_none
 
 class MainStoryChecks(Toggle):

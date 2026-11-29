@@ -125,7 +125,7 @@ def create_regular_locations(world: LLSIFWorld) -> None:
                         if world.options.live_rank > 0 and value in range(101000 + (dif_value*10000), 100000 + (dif_value*10000) + ((world.options.live_rank+1) * 1000)):
                             region.add_locations(get_location_names_with_ids([key]), LLSIFLocation)
                             included_live_locations.append(key)
-                        if not world.options.fc_checks == "None":
+                        if world.options.fc_checks > 0:
                             if value in range(105000 + (dif_value*10000), 106000 + (dif_value*10000)):
                                 region.add_locations(get_location_names_with_ids([key]), LLSIFLocation)
                                 included_live_locations.append(key)
@@ -136,7 +136,7 @@ def create_regular_locations(world: LLSIFWorld) -> None:
                     if world.options.live_rank > 0 and value in range(101000, ((world.options.live_rank+1) * 1000)+100000):
                         region.add_locations(get_location_names_with_ids([key]), LLSIFLocation)
                         included_live_locations.append(key)
-                    if not world.options.fc_checks == "None":
+                    if world.options.fc_checks > 0:
                         if value in range(105000,106000):
                             region.add_locations(get_location_names_with_ids([key]), LLSIFLocation)
                             included_live_locations.append(key)
