@@ -368,7 +368,7 @@ async def live_complete(live_setting, score_rank, combo_rank):
             if not real_score_rank == 0:
                 for rank in range(1,real_score_rank+1):
                     checklist.append(100000 + (rank*1000) + track_id)
-            if not options["fc_checks"] == "None" and real_combo_rank == 4:
+            if options["fc_checks"] > 0 and real_combo_rank == 4:
                 checklist.append(105000 + track_id)
     elif difficulty <= 4:
         save_data["tracker"][str(track_id+1000)][difficulty] = [
@@ -389,7 +389,7 @@ async def live_complete(live_setting, score_rank, combo_rank):
             if not real_score_rank == 0:
                 for rank in range(1,real_score_rank+1):
                     checklist.append(100000 + (difficulty*10000) + (rank*1000) + track_id)
-            if not options["fc_checks"] == "None" and real_combo_rank == 4:
+            if options["fc_checks"] > 0 and real_combo_rank == 4:
                 checklist.append(105000 + (difficulty*10000) + track_id)
     if len(checklist) > 0:
         await send_check(checklist)
@@ -564,7 +564,7 @@ def get_tracker_options():
         bool("Hard" in options["included_difficulty"]),
         bool("Expert" in options["included_difficulty"]),
         options["live_rank"],
-        bool(not options["fc_checks"] == "None"),
+        bool(options["fc_checks"] > 0),
         len(options["included_difficulty"]),
     ]
 
@@ -572,7 +572,7 @@ def get_tracker_options():
     if options["individual_difficulty"] == 1:
         columns += 1
     columns += options["live_rank"]
-    if not options["fc_checks"] == "None":
+    if options["fc_checks"] > 0:
         columns += 1
     result.append(columns)
     result.append(options["live_count"])
