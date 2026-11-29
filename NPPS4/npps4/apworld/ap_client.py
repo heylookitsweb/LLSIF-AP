@@ -61,20 +61,7 @@ class SIFClient(Client):
 
         for game in packet.games:
             gamelist.append(game)
-        if options["send_deathlinks"] == 1:
-            await mainclient.send(
-                packets.ConnectUpdate(
-                    items_handling=ItemHandlingFlag.OWN_WORLD | ItemHandlingFlag.OTHER_WORLDS | ItemHandlingFlag.STARTING_INVENTORY,
-                    tags=["AP","DeathLink","NoText"]
-                )
-            )
-        else:
-            await mainclient.send(
-                packets.ConnectUpdate(
-                    items_handling=ItemHandlingFlag.OWN_WORLD | ItemHandlingFlag.OTHER_WORLDS | ItemHandlingFlag.STARTING_INVENTORY,
-                    tags=["AP","NoText"]
-                )
-            )
+        
         await mainclient.send(
             packets.GetDataPackage(
                 games=gamelist
@@ -132,6 +119,15 @@ class SIFClient(Client):
         is_connected = True
         options = packet.slot_data
         slot_info = packet.slot_info
+
+        if options["send_deathlinks"] == 1:
+            await mainclient.send(
+                packets.ConnectUpdate(
+                    items_handling=ItemHandlingFlag.OWN_WORLD | ItemHandlingFlag.OTHER_WORLDS | ItemHandlingFlag.STARTING_INVENTORY,
+                    tags=["AP","DeathLink","NoText"]
+                )
+            )
+            
         sloomber_event.set()
 
     #async def on_packet(self, packet: Server):
