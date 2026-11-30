@@ -2,7 +2,7 @@ from .. import idol
 from ..system import common
 from ..system import reward
 from ..system import user
-from ..config import config
+from ..apworld import ap_client
 
 
 class AnnounceStateResponse(common.TimestampMixin):
@@ -13,7 +13,11 @@ class AnnounceStateResponse(common.TimestampMixin):
 @idol.register("announce", "checkState")
 async def announce_checkstate(context: idol.SchoolIdolUserParams) -> AnnounceStateResponse:
     current_user = await user.get_current(context)
-    #config.maintenance = False
+
+    slot_name = ap_client.slot_name[:10]
+    if not any(ord(c) < 32 for c in slot_name):
+        current_user.name = slot_name
+    
     return AnnounceStateResponse(
         present_cnt=await reward.count_presentbox(context, current_user),
         has_unread_announce=False,  # TODO
