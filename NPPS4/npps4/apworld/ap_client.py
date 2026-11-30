@@ -36,6 +36,7 @@ room_address = ""
 room_seed = ""
 user_id = -1
 slot_name = "AP Player"
+password = ""
 unclaimed_items = []
 filler_item_counts = {}
 progressive_items = [0,0]
@@ -90,21 +91,21 @@ class SIFClient(Client):
         global connectionerror
         global is_connected
         global sloomber_event
+
         connectionerror = "Failed to connect: " + str(error)
         print("Failed to connect:", error)
         sloomber_event.set()
         is_connected = False
-        with open(os.path.join(config.ROOT_DIR, "maintenance.txt"), "w") as maintenance:
-            maintenance.write("Disconnected from APWorld. Please Reconnect.")
+        config.maintenance = True
 
     async def on_connection_refused(self, packet: packets.ConnectionRefused):
         global connectionerror
         global sloomber_event
+
         connectionerror = "Connection refused: " + str(packet.errors)
         print("Connection refused:", packet.errors)
         sloomber_event.set()
-        with open(os.path.join(config.ROOT_DIR, "maintenance.txt"), "w") as maintenance:
-            maintenance.write("Disconnected from APWorld. Please Reconnect.")
+        config.maintenance = True
 
     async def on_connected(self, packet: packets.Connected):
         global connectionerror
@@ -147,23 +148,25 @@ class SIFClient(Client):
 
     def on_connection_closed(self, close_code):
         global is_connected
+
         print("Connection Closed")
         is_connected = False
-        with open(os.path.join(config.ROOT_DIR, "maintenance.txt"), "w") as maintenance:
-            maintenance.write("Disconnected from APWorld. Please Reconnect.")
+        config.maintenance = True
 
-async def connect_to_server(address, port, slot, password):
+async def connect_to_server(address, port, slot, psword):
     global mainclient
     global connectionerror
     global is_connected
     global slot_name
     global sloomber_event
     global room_address
+    global password
 
     connectionerror = "Unknown error occured."
     is_connected = None
     slot_name = slot
     room_address = address + ":" + port
+    password = psword
     if mainclient is not None:
         await mainclient.stop()
     mainclient = SIFClient(port=port,host=address,auto_reconnect=False)
@@ -325,6 +328,7 @@ def write_save_file():
     if not save_data is None and not room_seed == "":
         with open(os.path.join(config.ROOT_DIR, f"data\\apsaves\\{room_seed}.json"), "w") as save_file:
             save_file.write(json.dumps(save_data, indent=4))
+        return
 
 async def live_complete(live_setting, score_rank, combo_rank):
     global save_data
@@ -645,3 +649,4 @@ async def check_story_completion(scenario_id):
                 await send_check((4000 + counter))
                 return
         counter += 1
+    

@@ -133,9 +133,6 @@ async def reward_rewardlist(context: idol.SchoolIdolUserParams, request: RewardL
     ap_client.ap_context = context
     if ap_client.is_connected:
         await ap_client.reward_sync()
-    else:
-        with open(os.path.join(config.ROOT_DIR, "maintenance.txt"), "w") as maintenance:
-            maintenance.write("Disconnected from APWorld. Please Reconnect.")
 
     incentive = await reward.get_presentbox(
         context,
@@ -190,9 +187,7 @@ async def reward_open(context: idol.SchoolIdolUserParams, request: RewardOpenReq
 
     if ap_client.is_connected:
         ap_client.create_fake_ach_items([item_data])
-    else:
-        with open(os.path.join(config.ROOT_DIR, "maintenance.txt"), "w") as maintenance:
-            maintenance.write("Disconnected from APWorld. Please Reconnect.")
+        
     achievement_list = await achievement.check(context, current_user, *album_trigger, *achievement_update)
     # Give achievement rewards
     accomplished_rewards = [
@@ -276,9 +271,6 @@ async def reward_openall(context: idol.SchoolIdolUserParams, request: RewardList
 
     if ap_client.is_connected:
         ap_client.create_fake_ach_items(item_datas)
-    else:
-        with open(os.path.join(config.ROOT_DIR, "maintenance.txt"), "w") as maintenance:
-            maintenance.write("Disconnected from APWorld. Please Reconnect.")
 
     achievement_list = await achievement.check(context, current_user, *achievement_update)
 

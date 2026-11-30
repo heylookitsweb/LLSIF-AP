@@ -51,6 +51,8 @@ async def serial_code_index(request: fastapi.Request):
 
     pswrd = ap_client.password
 
+    config.maintenance = True
+    
     return app.templates.TemplateResponse(
         request, "ap_connect.html", {"token": token, "lang": request.headers.get("lang", "en"), "address": adr, "port": port, "name": name, "pass": pswrd}
     )

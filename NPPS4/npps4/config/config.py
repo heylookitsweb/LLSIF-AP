@@ -27,6 +27,8 @@ os.makedirs(os.path.join(ROOT_DIR, "data"), exist_ok=True)
 
 CONFIG_DATA = data.ConfigData.model_validate({})
 
+maintenance = True
+
 try:
     with open(os.path.join(ROOT_DIR, CONFIG_DATA.main.server_private_key), "rb") as f:
         key_password = os.environ.get("NPPS_KEY_PASSWORD", CONFIG_DATA.main.server_private_key_password)
@@ -51,12 +53,10 @@ def get_data_directory():
 
 
 def is_maintenance():
-    global ROOT_DIR
-    if os.path.isfile(os.path.join(ROOT_DIR, "maintenance.txt")):
-        os.remove(os.path.join(ROOT_DIR, "maintenance.txt"))
+    global maintenance
+    if maintenance:
+        maintenance = False
         return True
-    #elif not ap_client.is_connected:
-       # return True
     return False
 
 

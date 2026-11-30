@@ -11,18 +11,9 @@ from ..config import config
 def announce_index():
     util.stub("announce", "index")
     if not ap_client.is_connected:
-        with open(os.path.join(config.ROOT_DIR, "maintenance.txt"), "w") as maintenance:
-            maintenance.write("Disconnected from APWorld. Please Reconnect.")
         return fastapi.responses.RedirectResponse("/webview.php/serialCode/index", 302)
     else:
-        if ap_client.initialized:
-            ap_client.initialized = False
-            with open(os.path.join(config.ROOT_DIR, "maintenance.txt"), "w") as maintenance:
-                maintenance.write("Disconnected from APWorld. Please Reconnect.")
-            return fastapi.responses.RedirectResponse("/webview.php/apworld/refresh", 302)
-        else:
-            ap_client.initialized = True
-            return fastapi.responses.RedirectResponse("/webview.php/apworld/connected", 302)
+        return fastapi.responses.RedirectResponse("/webview.php/apworld/connected", 302)
 
 @app.webview.get("/apworld/refresh")
 def apworld_index(request: fastapi.Request):

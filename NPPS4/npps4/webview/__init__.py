@@ -15,27 +15,27 @@ if not config.is_script_mode():
 
 from .. import errhand
 from ..app import app
+from ..apworld import ap_client
 
 
 @app.core.get("/resources/maintenace/maintenance.php", response_class=fastapi.responses.HTMLResponse)
 @app.core.get("/resources/maintenance/maintenance.php", response_class=fastapi.responses.HTMLResponse)
 async def maintenance_page(request: fastapi.Request):
-    if config.is_maintenance():
-        with open("templates/maintenance.html", "rb") as f:
-            return f.read()
-    else:
-        # Error?
+    # Error?
+    if ap_client.is_connected:
         message = "Returning to title screen."
-        authorize = request.headers.get("authorize")
-        if authorize is not None:
-            authorize_decoded = dict(urllib.parse.parse_qsl(authorize))
-            token = authorize_decoded.get("token")
-            if token:
-                exc = errhand.load_error(token.replace(" ", "+"))
-                if exc:
-                    message = "\n".join(exc)
+    else:
+        message = "Disconnected from APWorld. Returning to title screen."
+    authorize = request.headers.get("authorize")
+    if authorize is not None:
+        authorize_decoded = dict(urllib.parse.parse_qsl(authorize))
+        token = authorize_decoded.get("token")
+        if token:
+            exc = errhand.load_error(token.replace(" ", "+"))
+            if exc:
+                message = "\n".join(exc)
 
-        return app.templates.TemplateResponse(request, "error.html", {"error": message})
+    return app.templates.TemplateResponse(request, "error.html", {"error": message})
 
 @app.core.get("/favicon.ico", response_class=fastapi.responses.FileResponse)
 async def favicon():
