@@ -38,8 +38,21 @@ async def serial_code_index(request: fastapi.Request):
     if authorize_header is not None:
         token = util.extract_token_from_authorize(authorize_header)
 
+    if not ap_client.room_address == "":
+        adr, port = ap_client.room_address.split(":")
+    else:
+        adr = "archipelago.gg"
+        port = ""
+
+    if ap_client.slot_name == "AP Player":
+        name = ""
+    else:
+        name = ap_client.slot_name
+
+    pswrd = ap_client.password
+
     return app.templates.TemplateResponse(
-        request, "ap_connect.html", {"token": token, "lang": request.headers.get("lang", "en")}
+        request, "ap_connect.html", {"token": token, "lang": request.headers.get("lang", "en"), "address": adr, "port": port, "name": name, "pass": pswrd}
     )
 
 
