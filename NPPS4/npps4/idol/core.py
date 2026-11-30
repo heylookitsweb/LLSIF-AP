@@ -76,13 +76,16 @@ def _get_request_data[U: pydantic.BaseModel](model: type[U]):
 async def client_check(context: session.SchoolIdolParams, check_version: bool, xmc_verify: idoltype.XMCVerifyMode):
     # Maintenance check
     if config.is_maintenance():
-        return fastapi.responses.JSONResponse(
-            [],
-            200,
-            {
-                "Maintenance": "1",
-            },
-        )
+        if config.maint_buffer > 0:
+            config.maint_buffer -= 1
+        else:
+            return fastapi.responses.JSONResponse(
+                [],
+                200,
+                {
+                    "Maintenance": "1",
+                },
+            )
 
     # Only for /login/authkey.
     if xmc_verify != idoltype.XMCVerifyMode.NONE and context.token is None:

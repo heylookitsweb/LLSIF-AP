@@ -28,6 +28,7 @@ os.makedirs(os.path.join(ROOT_DIR, "data"), exist_ok=True)
 CONFIG_DATA = data.ConfigData.model_validate({})
 
 maintenance = True
+maint_buffer = 1
 
 try:
     with open(os.path.join(ROOT_DIR, CONFIG_DATA.main.server_private_key), "rb") as f:
