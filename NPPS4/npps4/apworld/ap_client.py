@@ -328,7 +328,6 @@ def write_save_file():
     if not save_data is None and not room_seed == "":
         with open(os.path.join(config.ROOT_DIR, f"data\\apsaves\\{room_seed}.json"), "w") as save_file:
             save_file.write(json.dumps(save_data, indent=4))
-        return
 
 async def live_complete(live_setting, score_rank, combo_rank):
     global save_data
