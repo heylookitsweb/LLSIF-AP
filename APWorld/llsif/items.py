@@ -134,15 +134,8 @@ def create_all_items(world: LLSIFWorld) -> None:
         for i in range(1,38):
             itempool.append(world.create_item("Progressive Aqours Main Story"))
 
-    # Add guaranteed Love Gems to the item pool, to make affording shop items more consistent.
-    # Causes items to exceed locations on default settings in a single-person game. Will investigate how to optimize this later
     if world.options.shop_checks > 0:
-        big_number = 0
-        for group in world.included_group_ids:
-            big_number += sticker_rates[group-1]
-        big_number /= len(world.included_group_ids)
-        item_count = ((world.options.shop_checks * 10) / big_number) * 0.5
-        for item in range(0,round(item_count)):
+        for item in range(world.options.shop_checks):
             itempool.append(world.create_item("5 Love Gems"))
 
 
