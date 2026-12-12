@@ -117,16 +117,19 @@ class ShopChecks(Range):
     range_end = 50
     default = 25
 
-class FillerSupportPercentage(Range):
+class FillerLoveGems(DefaultOnToggle):
     """
-    Percent chance that a filler item will send you a Support Unit (N Girls).
+    Include filler items that give Love Gems.
     """
 
-    display_name = "Support Unit Filler Percent"
+    display_name = "Love Gem Filler Items"
 
-    range_start = 0
-    range_end = 50
-    default = 25
+class FillerSupports(DefaultOnToggle):
+    """
+    Include filler items that give Support Units (N Girls).
+    """
+
+    display_name = "Support Unit Filler Items"
 
 class IndividualDifficulty(Toggle):
     """
@@ -184,7 +187,8 @@ class LLSIFOptions(PerGameCommonOptions):
     fc_checks: FullComboChecks
     story_checks: MainStoryChecks
     shop_checks: ShopChecks
-    filler_support_percentage: FillerSupportPercentage
+    filler_loveca: FillerLoveGems
+    filler_supports: FillerSupports
     individual_difficulty: IndividualDifficulty
     included_difficulty: IncludedDifficulty
     send_deathlinks: SendDeathlinks

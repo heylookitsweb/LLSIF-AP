@@ -17,7 +17,7 @@ bg_options = []
 
 
 ITEM_NAME_TO_ID = {
-    "Love Gem": 1,
+    "1 Love Gem": 1,
     "100 Gs": 2,
     "1000 Gs": 3,
     "5000 Gs": 4,
@@ -27,10 +27,11 @@ ITEM_NAME_TO_ID = {
     "1000 Friend Points": 8,
     "New Background": 9,
     "5 Love Gems": 10,
+    "Random Support Unit": 11
 }
 
 DEFAULT_ITEM_CLASSIFICATIONS = {
-    "Love Gem": ItemClassification.filler,
+    "1 Love Gem": ItemClassification.filler,
     "100 Gs": ItemClassification.filler,
     "1000 Gs": ItemClassification.filler,
     "5000 Gs": ItemClassification.filler,
@@ -39,7 +40,8 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "500 Friend Points": ItemClassification.filler,
     "1000 Friend Points": ItemClassification.filler,
     "New Background": ItemClassification.filler,
-    "5 Love Gems": ItemClassification.useful
+    "5 Love Gems": ItemClassification.useful,
+    "Random Support Unit": ItemClassification.filler
 
 }
 
@@ -70,22 +72,20 @@ def get_random_filler_item_name(world: LLSIFWorld) -> str:
     global support_units
     global filler_options
 
-    rand = world.random.randint(1,100)
-    if rand <= world.options.filler_support_percentage:
+    option = world.random.choice(filler_options)
+    if option == "Random Support Unit":
         return world.random.choice(support_units)
-    else:
-        option = world.random.choice(filler_options)
-        if option == "New Background":
-            if len(bg_options) > 0:
-                bg = world.random.choice(bg_options)
-                bg_options.remove(bg)
-                return bg
-            else:
-                new_filler_options = filler_options
-                new_filler_options.remove("New Background")
-                return world.random.choice(new_filler_options)
+    elif option == "New Background":
+        if len(bg_options) > 0:
+            bg = world.random.choice(bg_options)
+            bg_options.remove(bg)
+            return bg
         else:
-            return option
+            new_filler_options = filler_options
+            new_filler_options.remove("New Background")
+            return world.random.choice(new_filler_options)
+    else:
+        return option
 
 
 def create_item_with_correct_classification(world: LLSIFWorld, name: str) -> LLSIFItem:
@@ -111,6 +111,10 @@ def create_all_items(world: LLSIFWorld) -> None:
     for key, value in ITEM_NAME_TO_ID.items():
         if value < 1000:
             filler_options.append(key)
+        if not world.options.filler_loveca:
+            filler_options.remove("1 Love Gem")
+        if not world.options.filler_supports:
+            filler_options.remove("Random Support Unit")
     for bg in bglist:
         if bg["group"] == 0 or bg["group"] in world.included_group_ids:
             bg_options.append(bg["name_en"])
