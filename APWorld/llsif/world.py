@@ -16,6 +16,10 @@ class LLSIFWorld(World):
 
     location_name_to_id = locations.LOCATION_NAME_TO_ID
     item_name_to_id = items.ITEM_NAME_TO_ID
+
+    item_name_groups: Dict[str, Set] = {
+        "Live Shows": set()
+    }
     
     origin_region_name = "Menu"
 
@@ -33,6 +37,7 @@ class LLSIFWorld(World):
         for live in lives["starting"]:
             self.all_lives.append(live)
             self.start_lives.append(live)
+        self.item_name_groups["Live Shows"] = frozenset(self.all_lives)
         self.start_ids = live_ids["starting"]
         locations.create_all_locations(self)
 
@@ -67,7 +72,8 @@ class LLSIFWorld(World):
             "shop_checks",
             "individual_difficulty",
             "included_difficulty",
-            "filler_support_percentage",
+            "filler_loveca",
+            "filler_supports",
             "send_deathlinks",
             "fc_deathlinks",
             "unitsanity",

@@ -32,6 +32,8 @@ def set_all_rules(world: LLSIFWorld) -> None:
                         world.set_rule(world.get_location(f"{chap[len(chap)-1]}"), Has("Progressive Aqours Main Story", count=chap_counter-48))
             chap_counter += 1        
 
+    world.set_completion_rule(HasGroupUnique(item_name_group = "Live Shows", count = int(world.goal_live_count)))
+    
 # Currently unused as the client sends a completion flag directly, 
 # but I'm keeping it here for potential future Universal Tracker support.
 
