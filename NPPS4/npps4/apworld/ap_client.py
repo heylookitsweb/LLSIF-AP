@@ -50,6 +50,9 @@ destructible_ach_items = []
 
 class SIFClient(Client):
 
+    async def on_invalid_packet(self, packet):
+        print(f"Invalid packet received: {packet}")
+
     async def on_ready(self):
         print("Client is connected and ready")
 
