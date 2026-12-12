@@ -42,7 +42,7 @@ async def apworld_index(request: fastapi.Request):
                 "completion": await ap_client.check_completion(),
                 "completion_percent": int((await ap_client.check_completion() / ap_client.options["live_count"])*100),
                 "story_chapters": ap_client.get_tracker_stories(),
-                "unlocked_tracks": len([item in range(1000,2000) for item in ap_client.save_data["normal_items"]])
+                "unlocked_tracks": len([item for item in ap_client.save_data["normal_items"] if item in range(1000,2000)])
             }
         )
     else:
