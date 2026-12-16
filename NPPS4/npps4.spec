@@ -36,7 +36,6 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    strip=False,
     upx=True,
     console=True,
     disable_windowed_traceback=False,
