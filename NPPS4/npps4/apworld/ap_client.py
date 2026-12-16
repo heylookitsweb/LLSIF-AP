@@ -124,18 +124,20 @@ class SIFClient(Client):
         options = packet.slot_data
         slot_info = packet.slot_info
 
-        if options["send_deathlinks"] == 1:
-            await mainclient.send(
-                packets.ConnectUpdate(
-                    items_handling=ItemHandlingFlag.OWN_WORLD | ItemHandlingFlag.OTHER_WORLDS | ItemHandlingFlag.STARTING_INVENTORY,
-                    tags=["AP","DeathLink","NoText"]
-                )
+        await mainclient.send(
+            packets.ConnectUpdate(
+                items_handling=ItemHandlingFlag.OWN_WORLD | ItemHandlingFlag.OTHER_WORLDS | ItemHandlingFlag.STARTING_INVENTORY,
+                tags=["AP","NoText"]
             )
+        )
             
         sloomber_event.set()
 
     #async def on_packet(self, packet: Server):
         #print(f">> ({packet})\n")
+
+    #async def on_bounced(self, packet):
+        #print(f"Bounced: {packet}")
 
     async def on_received_items(self, packet: packets.ReceivedItems):
         global linked_user

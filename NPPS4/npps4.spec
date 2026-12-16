@@ -34,6 +34,9 @@ exe = EXE(
     name="npps4",
     debug=False,
     bootloader_ignore_signals=False,
+    a.binaries,
+    a.datas,
+    strip=False,
     strip=False,
     upx=True,
     console=True,
@@ -42,13 +45,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-)
-coll = COLLECT(
-    exe,
-    a.binaries,
-    a.datas,
-    strip=False,
-    upx=True,
-    upx_exclude=[],
-    name="npps4",
+    icon="static/img/favicon.ico"
 )
